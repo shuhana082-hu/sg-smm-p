@@ -1,0 +1,24 @@
+name = "smm-panel"
+main = "index.js"
+compatibility_date = "2025-09-01"
+
+# Frontend files sit in the same folder; .assetsignore hides the server files from the public site.
+[assets]
+directory = "./"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "dmsmm"
+database_id = "3737aa2c-50e8-4eaf-ab80-6fb83c51d0b6"
+
+# Background jobs every minute: order status sync, refills, drip-feed runs.
+[triggers]
+crons = ["* * * * *"]
+
+[vars]
+# PBKDF2 iterations for password hashing (max 100000). 20000 is safe for the Free plan.
+PBKDF2_ITERATIONS = "20000"
+
+# Required secret (add in dashboard: Settings > Variables and Secrets):  SESSION_SECRET
